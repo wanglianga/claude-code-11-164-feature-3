@@ -1158,7 +1158,9 @@ def reseed(conn: sqlite3.Connection) -> None:
     conn.execute("PRAGMA foreign_keys=OFF")
     for t in ("audit_events", "sessions", "clock_state", "handovers", "assignment_history",
               "swap_consents", "swap_requests", "commitments", "responsibilities", "shifts",
-              "skills", "posts", "stores", "employees"):
+              "skills", "posts", "stores", "employees",
+              "person_loan_work", "loan_tasks", "loan_access_tokens", "local_persons",
+              "loan_approvals", "loan_requests", "source_link_state"):
         conn.execute(f"DROP TABLE IF EXISTS {t}")
     conn.execute("PRAGMA foreign_keys=ON")
     init_schema(conn)

@@ -11,7 +11,9 @@ const NAV = [
   { to: '/commitments', label: '个人承诺' },
   { to: '/swaps', label: '换班征询' },
   { to: '/review', label: '主管审查' },
+  { to: '/loans', label: '跨店借调' },
   { to: '/site', label: '现场接班' },
+  { to: '/receive', label: '邻店任务' },
   { to: '/trace', label: '办理追溯' },
 ]
 

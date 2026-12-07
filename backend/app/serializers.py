@@ -30,7 +30,8 @@ def employee_brief(row: sqlite3.Row | dict[str, Any] | None) -> dict[str, Any] |
     if row is None:
         return None
     d = dict(row)
-    return {"id": d["id"], "employee_no": d["employee_no"], "name": d["name"], "role": d["role"]}
+    return {"id": d["id"], "employee_no": d["employee_no"], "name": d["name"],
+            "role": d["role"], "home_store_id": d.get("home_store_id") or "store-1"}
 
 
 def skill_dict(row: sqlite3.Row | dict[str, Any]) -> dict[str, Any]:

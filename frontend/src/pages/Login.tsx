@@ -4,15 +4,17 @@ import { useAuth } from '../auth'
 import { useToast } from '../components/common'
 
 const ACCOUNTS = [
-  { no: 'S001', name: '林知夏', role: '排班员', hint: '编周表/发布/推进时钟/剧本' },
-  { no: 'S002', name: '周砚', role: '主管', hint: '审查并批准换班' },
+  { no: 'S001', name: '林知夏', role: '排班员', hint: '编周表/发布/推进时钟/剧本/借调规模剧本' },
+  { no: 'S002', name: '周砚', role: '主管', hint: '审查换班；原店借调释放范围批准与返岗确认' },
   { no: 'S003', name: '陈岸', role: '现场负责人', hint: '确认实际交接' },
-  { no: 'S101', name: '沈一（A）', role: '员工', hint: '周一/周五换班主角' },
-  { no: 'S102', name: '韩二（B）', role: '员工', hint: '周一互换对手' },
-  { no: 'S103', name: '楚三（C）', role: '员工', hint: '周五互换对手' },
-  { no: 'S104', name: '孟四（D）', role: '员工', hint: '跨午夜夜班/代班' },
+  { no: 'S004', name: '陆鸣', role: '邻店主管', hint: '接收店借调岗位/时段/负责人确认（store-2）' },
+  { no: 'S005', name: '江栎', role: '邻店负责人', hint: '接收店任务现场管理（store-2）' },
+  { no: 'S101', name: '沈一（A）', role: '员工', hint: '换班主角；跨店借调半时段+临时档案主流程' },
+  { no: 'S102', name: '韩二（B）', role: '员工', hint: 'token限时权借调；返岗时原班被G接走' },
+  { no: 'S103', name: '楚三（C）', role: '员工', hint: '借调途中取消' },
+  { no: 'S104', name: '孟四（D）', role: '员工', hint: '跨午夜班借调；两店同刻要人冲突' },
   { no: 'S106', name: '赵六（F）', role: '员工', hint: '技能中途到期演示' },
-  { no: 'S107', name: '钱七（G）', role: '备用员工', hint: '并发竞争接人' },
+  { no: 'S107', name: '钱七（G）', role: '备用员工', hint: '并发竞争接人；借调期间接走B的班' },
   { no: 'S108', name: '孙八（H）', role: '备用员工', hint: '代班/回写演示' },
 ]
 
@@ -73,8 +75,9 @@ export default function Login() {
           </div>
         </div>
         <div className="alert alert-info mt-16 mb-0" style={{ fontSize: 12 }}>
-          首次进入可使用 <b>S001 林知夏（排班员）</b> 登录后在「总览」点击 <b>一键加载演示剧本</b>，
-          即可看到 A/B 周一征询（跨 2 个公司日）与 A/C 周五已先行生效的状态。
+          换班剧本：用 <b>S001 林知夏</b> 登录后在「总览」点 <b>一键加载演示剧本</b>。
+          跨店借调：用 <b>S101 沈一</b> 发起 → <b>S002 周砚</b> 批半时段 → <b>S004 陆鸣</b> 确认接收 →
+          回 <b>S101</b> 确认；「邻店任务」页可加载 50 人/10 到岗两协议对照剧本，到岗者工号 <b>L001–L010</b>（密码同为 demo1234）。
         </div>
       </div>
     </div>

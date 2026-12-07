@@ -340,3 +340,42 @@ table.tbl tr.clickable:hover td { background: #f8faff; }
 .chain-step { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--line); font-size: 12.5px; }
 .chain-step:last-child { border-bottom: none; }
 .tag-lock { background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; }
+
+/* ---------- 跨店借调 ---------- */
+.btn-teal { background: var(--teal); color: #fff; }
+.btn-teal:hover:not(:disabled) { background: #0b7268; }
+.loan-list-card { cursor: pointer; transition: box-shadow .15s ease, border-color .15s ease; }
+.loan-list-card:hover { box-shadow: var(--shadow); border-color: #c6cfdd; }
+
+.approval-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fbfcfe; }
+.approval-card.approval-confirmed, .approval-card.approval-approved { border-color: #bfe6cb; background: #f6fdf8; }
+.approval-card.approval-rejected { border-color: #f5c2c2; background: #fff7f7; }
+.approval-action-box { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: #fff; }
+.approval-action-box h4 { font-size: 13.5px; margin-bottom: 8px; color: var(--brand-dark); }
+.proto-option { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px; cursor: pointer; background: #fbfcfe; }
+.proto-option.active { border-color: var(--brand); background: var(--brand-soft); box-shadow: 0 0 0 2px rgba(47,84,235,.12); }
+.proto-option input { margin-top: 3px; }
+
+.loan-rail { position: relative; }
+.loan-seg { display: flex; gap: 12px; padding-bottom: 14px; }
+.loan-seg:last-child { padding-bottom: 0; }
+.loan-seg-axis { position: relative; width: 18px; flex: none; display: flex; flex-direction: column; align-items: center; }
+.loan-seg-dot { width: 16px; height: 16px; border-radius: 50%; border: 2.5px solid var(--line); background: #fff;
+  display: grid; place-items: center; font-size: 9px; color: #fff; z-index: 1; }
+.loan-seg-dot.on { background: var(--green); border-color: var(--green); }
+.loan-seg-line { flex: 1; width: 2px; background: var(--line); margin-top: 2px; }
+.loan-seg.travel .loan-seg-dot { border-color: var(--amber); }
+.loan-seg.home .loan-seg-dot { border-color: var(--brand); }
+.loan-seg.work .loan-seg-dot { border-color: var(--teal); }
+.loan-seg-body { flex: 1; min-width: 0; }
+.loan-seg-label { font-size: 13px; font-weight: 650; }
+.loan-seg-time { font-size: 12px; color: var(--ink-2); margin-top: 2px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px; }
+.loan-actual { color: var(--green); font-weight: 650; }
+.loan-seg.done .loan-seg-label { color: var(--ink); }
+
+.milestone-row { display: flex; gap: 12px; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; background: #fff; }
+.milestone-row.done { border-color: #bfe6cb; background: #f6fdf8; }
+.milestone-no { width: 26px; height: 26px; border-radius: 50%; background: #eef1f6; color: var(--ink-2); font-weight: 750;
+  display: grid; place-items: center; font-size: 13px; flex: none; }
+.milestone-row.done .milestone-no { background: var(--green); color: #fff; }

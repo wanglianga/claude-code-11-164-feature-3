@@ -70,6 +70,7 @@ export interface Employee {
   employee_no: string
   name: string
   role: Role
+  home_store_id?: string
   skills?: Skill[]
 }
 
@@ -316,4 +317,234 @@ export const ISSUE_LABEL: Record<string, string> = {
   SKILL_EXPIRED_MIDSHIFT: '技能班中到期',
   SKILL_NOT_YET_VALID: '技能未生效',
   BAD_INTERVAL: '时间区间非法',
+}
+
+// ============================================================ 跨店借调
+
+export type LoanStatus = 'approving' | 'effective' | 'completed' | 'cancelled' | 'rejected' | 'terminated'
+export type LoanMode = 'local_profile' | 'token_exchange'
+export type LoanParty = 'home_supervisor' | 'recv_supervisor' | 'employee'
+
+export interface LoanApproval {
+  party: LoanParty
+  party_label: string
+  decision: 'pending' | 'approved' | 'confirmed' | 'rejected'
+  actor_id: string | null
+  actor_name: string | null
+  decided_clock_min: number | null
+  decided_text: string | null
+  fingerprint: string
+  fingerprint_matches_now: boolean
+  note: string
+  scope: Record<string, any>
+}
+
+export interface LoanSegmentPlan {
+  depart_home_min: number
+  arrive_recv_min: number
+  work_end_min: number
+  depart_recv_min: number
+  arrive_home_min: number
+}
+
+export interface LoanSegmentTimeline {
+  key: string
+  label: string
+  start_min?: number | null
+  end_min?: number | null
+  at_min?: number | null
+  plan_min?: number | null
+  kind: 'home' | 'travel' | 'milestone' | 'on_site'
+  responsibility?: string
+}
+
+export interface LocalPerson {
+  id: string
+  natural_person_id?: string
+  natural_person_no: string
+  public_name: string
+  status: 'active' | 'merged' | 'cancelled' | 'deactivated'
+  created_clock_min?: number
+  merged_clock_min?: number | null
+}
+
+export interface LoanTokenBrief {
+  token: string
+  task_id: string
+  issued_clock_min: number
+  expires_clock_min: number
+  expires_text: string
+  status: 'active' | 'used' | 'revoked' | 'expired'
+  exchange_seq: number
+}
+
+export interface LoanTask {
+  id: string
+  code: string
+  store_id: string
+  store_name: string
+  post_id: string
+  post_name: string
+  title: string
+  start_min: number
+  end_min: number
+  start_text: string
+  end_text: string
+  range_text: string
+  duration_min: number
+  owner_id: string | null
+  owner_name: string | null
+  loan_id: string | null
+  loan_code: string | null
+  status: 'open' | 'claimed' | 'running' | 'done' | 'stopped'
+  access_mode: LoanMode | ''
+  natural_person_id: string | null
+  natural_person_name: string | null
+  local_person: { id: string; natural_person_no: string; public_name: string; status: string } | null
+  claimed_clock_min: number | null
+  started_clock_min: number | null
+  finished_clock_min: number | null
+  stopped_clock_min: number | null
+  stop_reason: string
+  created_clock_min: number
+}
+
+export interface Loan {
+  id: string
+  code: string
+  batch_code: string
+  status: LoanStatus
+  status_label: string
+  access_mode: LoanMode
+  access_mode_label: string
+  person: Employee
+  home_store: { id: string; name: string; code: string; address: string }
+  recv_store: { id: string; name: string; code: string; address: string }
+  orig_shift: Shift | null
+  recv_post: { id: string; store_id: string; code: string; name: string } | null
+  recv_owner: Employee | null
+  want_recv_start_min: number
+  want_recv_end_min: number
+  home_release_start_min: number | null
+  home_release_end_min: number | null
+  recv_start_min: number | null
+  recv_end_min: number | null
+  travel_min_each: number
+  travel_note: string
+  scope: { rel_s: number; rel_e: number; post_id: string; rs: number; re: number; travel: number; fp: string }
+  segments: LoanSegmentPlan
+  segment_timeline: LoanSegmentTimeline[]
+  approvals: LoanApproval[]
+  tasks: LoanTask[]
+  profiles: LocalPerson[]
+  tokens: LoanTokenBrief[]
+  exchange_count: number
+  ledger: Record<string, any>[]
+  timeline: TimelineEvent[]
+  link: SourceLink
+  qualification: {
+    verified_min: number | null
+    verified_text: string | null
+    expires_min: number | null
+    expires_text: string | null
+    fresh: boolean
+    remaining_min: number | null
+    source_revoked: boolean
+    fresh_ttl_min: number
+  }
+  journey: {
+    arrived_recv_min: number | null
+    arrived_text: string | null
+    on_site_min: number | null
+    on_site_text: string | null
+    work_end_min: number | null
+    work_end_text: string | null
+    returned_home_min: number | null
+    returned_text: string | null
+    escalated_min: number | null
+    escalate_reason: string
+  }
+  resume_status: '' | 'resumed' | 'reassigned' | 'new_shift'
+  resume_shift_id: string | null
+  cancel_reason: string
+  cancelled_min: number | null
+  terminate_reason: string
+  terminated_min: number | null
+  created_clock_min: number
+  created_text: string
+  effective_clock_min: number | null
+  effective_text: string | null
+  finished_clock_min: number | null
+  now_min: number
+  plan_issues: Issue[]
+  activation_blocked: Issue[]
+  natural_summary: {
+    person_id: string
+    employee_no: string | null
+    name: string | null
+    home_shift_minutes_in_orig: number
+    loan_segment_minutes: number
+    note: string
+  }
+}
+
+export interface SourceLink {
+  id?: number
+  status: 'up' | 'down'
+  changed_clock_min: number
+  planned_recover_min: number | null
+  note: string
+}
+
+export interface ScalePerson {
+  loan_id: string
+  code: string
+  person_id: string
+  person_no: string
+  person_name: string
+  arrived: boolean
+  task: { id: string; code: string; status: string } | null
+  exchange_count: number
+  profile: { id: string; status: string } | null
+}
+
+export interface ScaleStats {
+  present: boolean
+  batch_code?: string
+  mode?: LoanMode
+  mode_label?: string
+  approved: number
+  arrived: number
+  profiles_created: number
+  exchange_count: number
+  tasks: Record<string, number>
+  link: SourceLink
+  now_min?: number
+  t0_min: number
+  qual_fresh_min: number
+  qual_expires_min: number
+  people?: ScalePerson[]
+}
+
+export const LOAN_STATUS_STYLE: Record<string, string> = {
+  approving: 'badge-amber',
+  effective: 'badge-blue',
+  completed: 'badge-green',
+  cancelled: 'badge-gray',
+  rejected: 'badge-red',
+  terminated: 'badge-red',
+}
+
+export const LOAN_RESUME_LABEL: Record<string, string> = {
+  resumed: '原岗已恢复',
+  reassigned: '原班已由他人承接·不占回',
+  new_shift: '已另行安排原店班次',
+}
+
+export const LOAN_TASK_STATUS_LABEL: Record<string, string> = {
+  open: '待领取',
+  claimed: '已领取·待接班',
+  running: '现场进行中',
+  done: '已完成',
+  stopped: '已停止',
 }

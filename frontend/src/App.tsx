@@ -10,6 +10,11 @@ import SwapDetail from './pages/SwapDetail'
 import Review from './pages/Review'
 import Site from './pages/Site'
 import Trace from './pages/Trace'
+import Loans from './pages/Loans'
+import LoanDetail from './pages/LoanDetail'
+import Itinerary from './pages/Itinerary'
+import Receive from './pages/Receive'
+import ReturnPage from './pages/Return'
 import type { ReactNode } from 'react'
 
 function Guard({ children }: { children: ReactNode }) {
@@ -29,6 +34,11 @@ export default function App() {
       <Route path="/swaps" element={<Guard><Swaps /></Guard>} />
       <Route path="/swaps/:id" element={<Guard><SwapDetail /></Guard>} />
       <Route path="/review" element={<Guard><Review /></Guard>} />
+      <Route path="/loans" element={<Guard><Loans /></Guard>} />
+      <Route path="/loans/:id" element={<Guard><LoanDetail /></Guard>} />
+      <Route path="/itinerary/:id" element={<Guard><Itinerary /></Guard>} />
+      <Route path="/receive" element={<Guard><Receive /></Guard>} />
+      <Route path="/return/:id" element={<Guard><ReturnPage /></Guard>} />
       <Route path="/site" element={<Guard><Site /></Guard>} />
       <Route path="/trace" element={<Guard><Trace /></Guard>} />
       <Route path="*" element={<Navigate to="/" replace />} />

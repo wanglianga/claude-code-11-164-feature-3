@@ -19,6 +19,7 @@ from __future__ import annotations
 import sqlite3
 
 from .db import hash_password, new_id
+from .loan_seed import seed_loan_world
 from .serializers import scope_hash
 from .timeutil import at
 
@@ -168,3 +169,5 @@ def seed_all(conn: sqlite3.Connection) -> None:
         (new_id("ev-"), "op-seed", SEED_CLOCK_MIN, "emp-lin", "林知夏", "system.seed",
          "虚构门店星桥社区店首周班表与人员技能已初始化（演示数据）", "{}"),
     )
+    # 跨店借调世界：隔壁门店、邻店账号/岗位/资格、50 名批量借调员工与任务池
+    seed_loan_world(conn)
